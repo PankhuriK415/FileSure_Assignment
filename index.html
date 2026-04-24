@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Filesure — Reviews Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="bg-animate"></div>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="logo">Filesure</div>
+        <nav>
+          <a class="nav-item active">
+            <svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span>Dashboard</span>
+          </a>
+          <a class="nav-item">
+            <svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span>Reviews</span>
+          </a>
+          <a class="nav-item">
+            <svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span>Topics</span>
+          </a>
+          <a class="nav-item">
+            <svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Exports</span>
+          </a>
+          <a class="nav-item">
+            <svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>Settings</span>
+          </a>
+        </nav>
+        <div class="side-footer">filesure.in</div>
+      </aside>
+
+      <div class="main-area">
+        <header class="topbar">
+          <div class="left">
+            <h1 class="page-title">Reviews Dashboard</h1>
+            <div class="subtitle">Unified insights from multiple platforms</div>
+          </div>
+          <div class="right">
+            <div class="search-wrap">
+            <svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="search" placeholder="Search reviews..." />
+            </div>
+            <button id="export" class="btn-primary">Export</button>
+            <div class="avatar">TS</div>
+          </div>
+        </header>
+
+        <main class="container" id="main-content">
+          <!-- DASHBOARD PAGE -->
+          <div id="dashboard-view" class="view active">
+            <section class="filters">
+              <div class="filter-item">
+                <label>Platform</label>
+                <select id="platformFilter">
+                  <option value="all">All platforms</option>
+                  <option value="amazon">Amazon</option>
+                  <option value="google">Google</option>
+                  <option value="facebook">Facebook</option>
+                </select>
+              </div>
+              <div class="filter-item">
+                <label>Date range</label>
+                <select id="dateFilter">
+                  <option value="30">Last 30 days</option>
+                  <option value="90">Last 90 days</option>
+                  <option value="365">Last 12 months</option>
+                </select>
+              </div>
+              <div class="filter-item">
+                <label>Sentiment</label>
+                <select id="sentimentFilter">
+                  <option value="all">All</option>
+                  <option value="positive">Positive</option>
+                  <option value="neutral">Neutral</option>
+                  <option value="negative">Negative</option>
+                </select>
+              </div>
+              <div class="filter-item stretch">
+                <label>Quick actions</label>
+                <div class="actions-row">
+                  <button class="chip">Tag: Delivery</button>
+                  <button class="chip">Tag: Quality</button>
+                  <button class="chip">Mark Reviewed</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="cards">
+              <div class="card">
+                <div class="card-meta">Total Reviews</div>
+                <div class="card-body">
+                  <div class="value" id="totalReviews">12,384</div>
+                  <div class="delta positive">+4.2%</div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-meta">Average Rating</div>
+                <div class="card-body">
+                  <div class="value">4.3 <span class="sub">/5</span></div>
+                  <div class="delta">⭐ 4.3</div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-meta">Positive Sentiment</div>
+                <div class="card-body">
+                  <div class="value">68%</div>
+                  <div class="delta positive">Up 2%</div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-meta">Top Topic</div>
+                <div class="card-body">
+                  <div class="value">Delivery issues</div>
+                  <div class="delta muted">1,240 mentions</div>
+                </div>
+              </div>
+            </section>
+
+            <section class="panels">
+              <div class="panel large">
+                <div class="panel-header">Reviews over time</div>
+                <canvas id="reviewsChart"></canvas>
+              </div>
+              <div class="panel small">
+                <div class="panel-header">Platform breakdown</div>
+                <canvas id="platformChart"></canvas>
+                <div class="legend" id="platformLegend"></div>
+              </div>
+            </section>
+
+            <section class="recent">
+              <div class="panel full">
+                <div class="panel-header">Recent reviews</div>
+                <table class="reviews-table">
+                  <thead>
+                    <tr>
+                      <th>Customer</th>
+                      <th>Platform</th>
+                      <th>Rating</th>
+                      <th>Snippet</th>
+                      <th>Date</th>
+                    </tr>
+                  </thead>
+                  <tbody id="reviewsBody"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+
+          <!-- REVIEWS PAGE -->
+          <div id="reviews-view" class="view">
+            <div class="panel full">
+              <div class="panel-header" style="display: flex; justify-content: space-between; align-items: center;">
+                <span>Manage All Reviews</span>
+                <div class="search-wrap" style="width: 300px;">
+                  <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input placeholder="Search in reviews..." style="font-size: 13px;" />
+                </div>
+              </div>
+              <div class="actions-row" style="margin-bottom: 24px;">
+                <button class="chip" style="background: var(--accent); color: white;">All</button>
+                <button class="chip">Replied</button>
+                <button class="chip">Unreplied</button>
+                <button class="chip">Flagged</button>
+              </div>
+              <table class="reviews-table">
+                <thead>
+                  <tr>
+                    <th>Customer</th>
+                    <th>Platform</th>
+                    <th>Status</th>
+                    <th>Rating</th>
+                    <th>Snippet</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="allReviewsBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TOPICS PAGE -->
+          <div id="topics-view" class="view">
+            <div class="page-header" style="margin-bottom: 32px;">
+              <h2 style="font-weight: 800; color: #0f172a; margin-bottom: 8px;">Topic Analysis</h2>
+              <p style="color: var(--muted); font-size: 14px;">AI-extracted themes from your last 1,000 reviews.</p>
+            </div>
+            <div class="cards" style="margin-bottom: 32px;">
+              <div class="card" style="border-left: 4px solid var(--accent);">
+                <div class="card-meta">Dominant Theme</div>
+                <div class="value">Product Quality</div>
+                <div class="delta positive">84% Positive</div>
+              </div>
+              <div class="card" style="border-left: 4px solid var(--danger);">
+                <div class="card-meta">Emerging Issue</div>
+                <div class="value">Late Delivery</div>
+                <div class="delta" style="color: var(--danger);">+15% mentions</div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-header">Detailed Breakdown</div>
+              <div class="topic-list" style="display: flex; flex-direction: column; gap: 20px;">
+                <div class="topic-item">
+                  <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                    <span style="font-weight: 700;">Packaging</span>
+                    <span style="color: var(--muted); font-size: 13px;">420 mentions</span>
+                  </div>
+                  <div style="height: 8px; background: #f1f5f9; border-radius: 99px; overflow: hidden;">
+                    <div style="width: 75%; height: 100%; background: var(--success);"></div>
+                  </div>
+                </div>
+                <div class="topic-item">
+                  <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                    <span style="font-weight: 700;">Customer Support</span>
+                    <span style="color: var(--muted); font-size: 13px;">310 mentions</span>
+                  </div>
+                  <div style="height: 8px; background: #f1f5f9; border-radius: 99px; overflow: hidden;">
+                    <div style="width: 60%; height: 100%; background: var(--accent);"></div>
+                  </div>
+                </div>
+                <div class="topic-item">
+                  <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                    <span style="font-weight: 700;">Pricing</span>
+                    <span style="color: var(--muted); font-size: 13px;">180 mentions</span>
+                  </div>
+                  <div style="height: 8px; background: #f1f5f9; border-radius: 99px; overflow: hidden;">
+                    <div style="width: 45%; height: 100%; background: #f59e0b;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- EXPORTS PAGE -->
+          <div id="exports-view" class="view">
+            <div class="panel large">
+              <div class="panel-header">Export History & Reports</div>
+              <div class="export-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;">
+                <div class="export-card" style="padding: 20px; border: 1px solid var(--border); border-radius: 16px; display: flex; align-items: center; gap: 16px;">
+                  <div style="width: 48px; height: 48px; background: #fef2f2; color: #ef4444; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                  </div>
+                  <div style="flex: 1;">
+                    <div style="font-weight: 700;">April Review Summary</div>
+                    <div style="font-size: 12px; color: var(--muted);">PDF • 2.4 MB</div>
+                  </div>
+                  <button class="chip">Download</button>
+                </div>
+                <div class="export-card" style="padding: 20px; border: 1px solid var(--border); border-radius: 16px; display: flex; align-items: center; gap: 16px;">
+                  <div style="width: 48px; height: 48px; background: #ecfdf5; color: #10b981; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                  </div>
+                  <div style="flex: 1;">
+                    <div style="font-weight: 700;">Full Data Export</div>
+                    <div style="font-size: 12px; color: var(--muted);">CSV • 8.1 MB</div>
+                  </div>
+                  <button class="chip">Download</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SETTINGS PAGE -->
+          <div id="settings-view" class="view">
+            <div class="panel small" style="max-width: 600px; margin: 0 auto;">
+              <div class="panel-header">Settings & Configuration</div>
+              <div class="settings-group" style="margin-bottom: 32px;">
+                <h4 style="font-size: 14px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 16px;">Account Info</h4>
+                <div class="filter-item" style="margin-bottom: 16px;">
+                  <label>Full Name</label>
+                  <input type="text" value="Tushar Sharma" style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: #f8fafc;" />
+                </div>
+                <div class="filter-item">
+                  <label>Email Address</label>
+                  <input type="email" value="tushar@filesure.in" style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: #f8fafc;" />
+                </div>
+              </div>
+              <div class="settings-group" style="margin-bottom: 32px;">
+                <h4 style="font-size: 14px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 16px;">Notification Preferences</h4>
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                  <label style="display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 14px; cursor: pointer;">
+                    <input type="checkbox" checked style="width: 18px; height: 18px;" />
+                    Email for new negative reviews
+                  </label>
+                  <label style="display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 14px; cursor: pointer;">
+                    <input type="checkbox" checked style="width: 18px; height: 18px;" />
+                    Weekly performance reports
+                  </label>
+                </div>
+              </div>
+              <button class="btn-primary" style="width: 100%; padding: 14px;">Save Configuration</button>
+            </div>
+          </div>
+        </main>
+
+        <footer class="footer">Filesure • Prototype — record this screen for submission</footer>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
